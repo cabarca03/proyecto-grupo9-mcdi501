@@ -23,14 +23,15 @@ Proyecto del curso *Estadística Computacional para la Toma de Decisiones* (MCDI
 
    ```
    python -m venv .venv
-   .venv\Scripts\activate          # Windows
+   source .venv/Scripts/activate   # Windows (Git Bash)
+   .venv\Scripts\activate          # Windows (PowerShell/CMD)
    source .venv/bin/activate       # macOS / Linux
    ```
 
 3. Instalar las dependencias:
 
    ```
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
 4. Abrir el notebook, seleccionar el kernel `.venv` y ejecutar **Run All**.
@@ -42,6 +43,8 @@ El análisis no usa procedimientos aleatorios, por lo que los resultados son id�
 | Archivo | Contenido |
 |---|---|
 | `formativa1_ckd.ipynb` | Notebook de la Formativa 1: preparación de datos, estadística descriptiva, intervalos de confianza y pruebas de hipótesis. |
+| `Informe_Formativa1_CKD.docx` / `.pdf` | Informe de la Formativa 1. |
+| `.gitignore` | Archivos que Git no sube (entorno virtual, temporales). |
 | `requirements.txt` | Librerías y versiones usadas. |
 | `README.md` | Este documento. |
 
