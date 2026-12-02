@@ -18,7 +18,7 @@ Proyecto del curso *Estadística Computacional para la Toma de Decisiones* (MCDI
 
 ## Cómo reproducir el análisis
 
-**Versión de Python:** 3.14 (el análisis se ejecutó con Python 3.14.6).
+**Versión de Python:** 3.13 (el análisis se ejecutó con Python 3.13.14).
 
 1. Clonar el repositorio y abrir la carpeta en VS Code.
 2. Crear y activar un entorno virtual:
@@ -55,4 +55,4 @@ El análisis no usa procedimientos aleatorios, por lo que los resultados son id�
 | Evaluación | Fecha | Estado |
 |---|---|---|
 | Formativa 1 — Análisis exploratorio e inferencial (práctica) | 28-11-2026 | Entregada |
-| Sumativa 1 — Análisis exploratorio e inferencial | 02-12-2026 | En desarrollo |
+| Sumativa 1 — Análisis exploratorio e inferencial | 02-12-2026 | Entregada |
