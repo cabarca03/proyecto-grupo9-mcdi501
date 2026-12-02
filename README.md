@@ -18,6 +18,8 @@ Proyecto del curso *Estadística Computacional para la Toma de Decisiones* (MCDI
 
 ## Cómo reproducir el análisis
 
+**Versión de Python:** 3.14 (el análisis se ejecutó con Python 3.14.6).
+
 1. Clonar el repositorio y abrir la carpeta en VS Code.
 2. Crear y activar un entorno virtual:
 
@@ -42,7 +44,7 @@ El análisis no usa procedimientos aleatorios, por lo que los resultados son id�
 
 | Archivo | Contenido |
 |---|---|
-| `formativa1_ckd.ipynb` | Notebook de la Formativa 1: preparación de datos, estadística descriptiva, intervalos de confianza y pruebas de hipótesis. |
+| `sumativa1_ckd.ipynb` | Notebook de la Sumativa 1: preparación de datos, estadística descriptiva, intervalos de confianza, pruebas de hipótesis y relaciones entre variables. |
 | `Informe_Formativa1_CKD.docx` / `.pdf` | Informe de la Formativa 1. |
 | `.gitignore` | Archivos que Git no sube (entorno virtual, temporales). |
 | `requirements.txt` | Librerías y versiones usadas. |
