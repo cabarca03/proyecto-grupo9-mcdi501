@@ -1,0 +1,9 @@
+conclusion,evidencia,veredicto
+Diferencia de hemoglobina ckd vs notckd,"IC bootstrap, permutación, jackknife, sin atípicos",Confiable
+"Medias de hemoglobina, hematocrito, edad y proporción ckd",Bootstrap percentil/BCa coincide con la S1,Confiable
+"Correlaciones hemo–pcv–rbcc, sc–hemo, bu–sc",IC bootstrap lejos de 0; jackknife estrecho,Confiable (con redundancia)
+"Regla de tamizaje con hemoglobina < 13,2 (Monte Carlo)","Sens. ≈ 0,88, espec. ≈ 0,94; estable ante forma de la distribución y IC de la S1",Confiable como ilustración condicionada
+"Valor predictivo positivo (0,96)","Depende de la prevalencia de la muestra (62,5 %)",Cautela: no extrapolar
+Cualquier inferencia sobre la media de creatinina,"Asimetría 7,5; 1 observación mueve la media 0,19",Cautela: usar mediana o log
+Análisis de casos completos (157/400),"Proporción ckd cae de 62,5 % a 26,8 %",Cautela: definir imputación
+"Uso simultáneo de hemo, pcv y rbcc como predictores","VIF 5,04 / 4,96 / 3,05; ρ ≥ 0,76",Cautela: elegir una variable
