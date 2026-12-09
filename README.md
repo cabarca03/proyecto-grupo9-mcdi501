@@ -1,6 +1,6 @@
 # Proyecto Grupo 9 — MCDI501
 
-Análisis exploratorio e inferencial de la enfermedad renal crónica (ERC) a partir del conjunto *Chronic Kidney Disease* del UCI Machine Learning Repository. La pregunta que orienta el trabajo es si exámenes simples y de bajo costo, disponibles en la atención primaria, permiten decidir qué pacientes conviene derivar a nefrología.
+Análisis exploratorio, inferencial y de validación por remuestreo de la enfermedad renal crónica (ERC) a partir del conjunto *Chronic Kidney Disease* del UCI Machine Learning Repository. La pregunta que orienta el trabajo es si exámenes simples y de bajo costo, disponibles en la atención primaria, permiten decidir qué pacientes conviene derivar a nefrología.
 
 Proyecto del curso *Estadística Computacional para la Toma de Decisiones* (MCDI501), Magíster en Ciencia de Datos e Inteligencia Artificial, Universidad Andrés Bello. Docente: Jean Paul Maidana González.
 
@@ -14,11 +14,34 @@ Proyecto del curso *Estadística Computacional para la Toma de Decisiones* (MCDI
 
 - **Fuente:** Rubini, L., Soundarapandian, P. y Eswaran, P. (2015). *Chronic Kidney Disease* [conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C5G020
 - **Tamaño:** 400 pacientes, 24 variables explicativas y una variable objetivo (`class`: `ckd` / `notckd`).
-- **Obtención:** el notebook descarga los datos directamente con la librería `ucimlrepo` (`fetch_ucirepo(id=336)`), por lo que no se guarda ningún archivo de datos en el repositorio.
+- **Obtención:**
+  - El notebook de la S1 descarga los datos directamente con la librería `ucimlrepo` (`fetch_ucirepo(id=336)`).
+  - Para que los resultados de la S2 en adelante sean exactamente reproducibles, la base cruda se versiona en `data/ckd_raw.csv`, junto con su huella `data/ckd_raw.sha256` (SHA-256 `b2a110ee…5989ee10`). El notebook de la S2 verifica que parte de las mismas cifras de la S1 antes de ejecutar cualquier experimento.
+
+## Estructura del repositorio
+
+```
+proyecto-grupo9-mcdi501/
+├── data/
+│   ├── ckd_raw.csv              Base cruda (UCI id 336), compartida por S1, S2 y S3
+│   └── ckd_raw.sha256           Huella SHA-256 de la base
+├── S1/
+│   ├── sumativa1_ckd.ipynb      Sumativa 1: preparación, descriptiva, IC, pruebas de hipótesis y correlaciones
+│   └── Informe_Formativa1_CKD.docx / .pdf
+├── S2/
+│   ├── sumativa2_remuestreo.ipynb          Sumativa 2: bootstrap, permutación, correlaciones, Monte Carlo y robustez
+│   ├── Informe_Sumativa2_CKD_Grupo9.pdf / .docx
+│   ├── resultados_validados.csv / .md      Reporte de resultados validados (entrada para la S3)
+│   ├── figures/                            Figuras del informe (fig_*.png)
+│   └── tables/                             Tablas de resultados (CSV)
+├── requirements.txt             Librerías y versiones usadas
+├── .gitignore                   Archivos que Git no sube (entorno virtual, temporales)
+└── README.md                    Este documento
+```
 
 ## Cómo reproducir el análisis
 
-**Versión de Python:** 3.13 (el análisis se ejecutó con Python 3.13.14).
+**Versión de Python:** 3.13 o superior (la S1 se ejecutó con Python 3.13.14 y la S2 con Python 3.14.6).
 
 1. Clonar el repositorio y abrir la carpeta en VS Code.
 2. Crear y activar un entorno virtual:
@@ -36,19 +59,25 @@ Proyecto del curso *Estadística Computacional para la Toma de Decisiones* (MCDI
    python -m pip install -r requirements.txt
    ```
 
-4. Abrir el notebook, seleccionar el kernel `.venv` y ejecutar **Run All**.
+4. Abrir el notebook de la evaluación (`S1/sumativa1_ckd.ipynb` o `S2/sumativa2_remuestreo.ipynb`), seleccionar el kernel `.venv` y ejecutar **Run All**.
 
-El análisis no usa procedimientos aleatorios, por lo que los resultados son idénticos en cada ejecución.
+**Reproducibilidad.**
+- La S1 no usa procedimientos aleatorios.
+- La S2 sí los usa: bootstrap, permutaciones y Monte Carlo. Cada experimento tiene su propio generador derivado de la semilla 2026 (`np.random.default_rng([2026, k])`), de modo que los resultados son idénticos en cada ejecución y cada bloque es independiente de los demás.
+- El notebook de la S2 busca `data/ckd_raw.csv` desde su carpeta hacia arriba. Escribe sus resultados en `S2/figures/`, `S2/tables/` y `S2/resultados_validados.*`.
 
-## Estructura del repositorio
+## Sumativa 2 — Validación por remuestreo y simulación
 
-| Archivo | Contenido |
-|---|---|
-| `sumativa1_ckd.ipynb` | Notebook de la Sumativa 1: preparación de datos, estadística descriptiva, intervalos de confianza, pruebas de hipótesis y relaciones entre variables. |
-| `Informe_Formativa1_CKD.docx` / `.pdf` | Informe de la Formativa 1. |
-| `.gitignore` | Archivos que Git no sube (entorno virtual, temporales). |
-| `requirements.txt` | Librerías y versiones usadas. |
-| `README.md` | Este documento. |
+El notebook `S2/sumativa2_remuestreo.ipynb` valida, sin los supuestos de la teoría clásica, los resultados de la S1. Sigue a las tres variables analizadas en profundidad en la S1: hemoglobina (`hemo`), creatinina (`sc`) y glucosa (`bgr`).
+
+| Sección | Qué se valida | Técnica |
+|---|---|---|
+| 1 | IC de las medias y la proporción de la S1 (+ creatinina y glucosa como casos de estrés) | Bootstrap percentil y BCa, B = 10.000 |
+| 2 | Prueba t de Welch de hemoglobina; creatinina y glucosa por grupo | Test de permutación, 10.000 permutaciones |
+| 3 | Correlaciones de Spearman de la S1 | IC bootstrap de pares, B = 10.000 |
+| 4 | Regla de tamizaje con hemoglobina (parámetros de la S1) | Monte Carlo, 10.000 iteraciones + convergencia + escenarios por tamaño |
+| 5 | Sensibilidad a observaciones influyentes, atípicos y supuestos | Jackknife, estimadores robustos, distribuciones alternativas, tornado |
+| 6 | Reporte de resultados validados para la S3 | `S2/resultados_validados.csv` / `.md` |
 
 ## Entregas
 
@@ -56,3 +85,4 @@ El análisis no usa procedimientos aleatorios, por lo que los resultados son id�
 |---|---|---|
 | Formativa 1 — Análisis exploratorio e inferencial (práctica) | 28-11-2026 | Entregada |
 | Sumativa 1 — Análisis exploratorio e inferencial | 02-12-2026 | Entregada |
+| Sumativa 2 — Validación, simulación y métodos de remuestreo | 09-12-2026 | Entregada |
