@@ -1,6 +1,6 @@
 # Proyecto Grupo 9 — MCDI501
 
-Análisis exploratorio, inferencial y de validación por remuestreo de la enfermedad renal crónica (ERC) a partir del conjunto *Chronic Kidney Disease* del UCI Machine Learning Repository. La pregunta que orienta el trabajo es si exámenes simples y de bajo costo, disponibles en la atención primaria, permiten decidir qué pacientes conviene derivar a nefrología.
+Análisis exploratorio, inferencial, de validación por remuestreo y de modelamiento predictivo de la enfermedad renal crónica (ERC) a partir del conjunto *Chronic Kidney Disease* del UCI Machine Learning Repository. La pregunta que orienta el trabajo es si exámenes simples y de bajo costo, disponibles en la atención primaria, permiten decidir qué pacientes conviene derivar a nefrología.
 
 Proyecto del curso *Estadística Computacional para la Toma de Decisiones* (MCDI501), Magíster en Ciencia de Datos e Inteligencia Artificial, Universidad Andrés Bello. Docente: Jean Paul Maidana González.
 
@@ -34,6 +34,11 @@ proyecto-grupo9-mcdi501/
 │   ├── resultados_validados.csv / .md      Reporte de resultados validados (entrada para la S3)
 │   ├── figures/                            Figuras del informe (fig_*.png)
 │   └── tables/                             Tablas de resultados (CSV)
+├── S3/
+│   ├── sumativa3_modelamiento.ipynb        Sumativa 3: imputación, regresión logística, bootstrap y diagnósticos
+│   ├── Informe_Sumativa3_CKD_Grupo9.pdf / .docx
+│   ├── figures/                            Figuras del informe
+│   └── tables/                             Tablas de resultados (CSV)
 ├── requirements.txt             Librerías y versiones usadas
 ├── .gitignore                   Archivos que Git no sube (entorno virtual, temporales)
 └── README.md                    Este documento
@@ -59,7 +64,7 @@ proyecto-grupo9-mcdi501/
    python -m pip install -r requirements.txt
    ```
 
-4. Abrir el notebook de la evaluación (`S1/sumativa1_ckd.ipynb` o `S2/sumativa2_remuestreo.ipynb`), seleccionar el kernel `.venv` y ejecutar **Run All**.
+4. Abrir el notebook de la evaluación (`S1/sumativa1_ckd.ipynb`, `S2/sumativa2_remuestreo.ipynb` o `S3/sumativa3_modelamiento.ipynb`), seleccionar el kernel `.venv` y ejecutar **Run All**.
 
 **Reproducibilidad.**
 - La S1 no usa procedimientos aleatorios.
@@ -79,6 +84,18 @@ El notebook `S2/sumativa2_remuestreo.ipynb` valida, sin los supuestos de la teor
 | 5 | Sensibilidad a observaciones influyentes, atípicos y supuestos | Jackknife, estimadores robustos, distribuciones alternativas, tornado |
 | 6 | Reporte de resultados validados para la S3 | `S2/resultados_validados.csv` / `.md` |
 
+## Sumativa 3 — Modelamiento predictivo integrado
+
+El notebook `S3/sumativa3_modelamiento.ipynb` integra lo obtenido en la S1 y la S2 en un modelo para decidir a quién derivar a nefrología. Usa una partición 70/30 estratificada y la semilla 2026, y escribe sus resultados en `S3/figures/` y `S3/tables/`.
+
+| Sección | Qué se hace | Técnica |
+|---|---|---|
+| 1 | Manejo de datos faltantes | Imputación por regresión ajustada en entrenamiento, comparada con eliminación y mediana |
+| 2.1–2.3 | Clasificación de ERC | Tres regresiones logísticas; el modelo final usa hemoglobina, creatinina y glucosa (AUC en prueba 0,980) |
+| 2.4 | Estabilidad de los coeficientes | Bootstrap percentil y BCa, B = 10.000 |
+| 2.5 | Supuestos del modelo final | VIF, Box-Tidwell, distancia de Cook y residuos de devianza |
+| 3 | Impacto de la imputación | El mismo modelo con los tres tratamientos, evaluado en un conjunto común sin valores imputados |
+
 ## Entregas
 
 | Evaluación | Fecha | Estado |
@@ -86,3 +103,4 @@ El notebook `S2/sumativa2_remuestreo.ipynb` valida, sin los supuestos de la teor
 | Formativa 1 — Análisis exploratorio e inferencial (práctica) | 28-11-2026 | Entregada |
 | Sumativa 1 — Análisis exploratorio e inferencial | 02-12-2026 | Entregada |
 | Sumativa 2 — Validación, simulación y métodos de remuestreo | 09-12-2026 | Entregada |
+| Sumativa 3 — Modelamiento predictivo integrado | 16-12-2026 | Entrega final |
